@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02070d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark;--bg:#02070d;--c:#2de2ff;--dim:#5aa9bd;--bd:rgba(45,226,255,.28)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 28%,#06202c 0%,var(--bg) 62%);color:var(--c);font:15px/1.45 system-ui,Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.o{font-family:system-ui,sans-serif;letter-spacing:.16em;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+header b{font-size:14px}
+.rt{display:flex;align-items:center;gap:10px}
+.tg{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--dim)}
+.tg input{accent-color:#2de2ff}
+#gear{background:none;border:0;color:var(--c);font-size:20px;padding:0}
+#core{position:relative;width:min(56vw,230px);aspect-ratio:1;margin:12px auto 4px;flex:none;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;color:var(--c)}
+#core svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(45,226,255,.55))}
+.r1{transform-origin:100px 100px;animation:sp 22s linear infinite}
+.r2{transform-origin:100px 100px;animation:sp 14s linear infinite reverse}
+.r3{transform-origin:100px 100px;animation:sp 30s linear infinite}
+.cr{transform-origin:100px 100px;animation:pu 3s ease-in-out infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pu{50%{opacity:.55;transform:scale(.93)}}
+body[data-s=thinking] .r1{animation-duration:2.2s}
+body[data-s=thinking] .r2{animation-duration:1.6s}
+body[data-s=listening]{--c:#ffb347;--dim:#c78a3c;--bd:rgba(255,157,46,.35)}
+body[data-s=listening] .cr{animation-duration:.9s}
+body[data-s=speaking] .cr{animation-duration:.55s}
+#stat{text-align:center;font-size:11px;min-height:18px;color:var(--dim);margin-bottom:6px;padding:0 12px}
+#log{flex:1;overflow-y:auto;padding:6px 14px;display:flex;flex-direction:column;gap:9px;min-height:0}
+.m{max-width:92%;padding:9px 12px;border:1px solid var(--bd);border-radius:4px;background:rgba(6,32,44,.55);white-space:pre-wrap;word-wrap:break-word;color:#cdf6ff}
+.m small{display:block;font-size:10px;color:var(--dim);margin-bottom:2px}
+.m.u{align-self:flex-end;border-color:rgba(255,157,46,.4);background:rgba(44,26,6,.45);color:#ffe2bd}
+.hint{margin:auto;text-align:center;color:var(--dim);padding:0 22px;font-size:13px}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--bd)}
+input[type=text],input[type=password]{width:100%;padding:12px 13px;border:1px solid var(--bd);border-radius:4px;background:rgba(6,32,44,.6);color:#cdf6ff;font:inherit;outline:none}
+form input{flex:1;min-width:0}
+form button,#sv{height:46px;border:1px solid var(--c);border-radius:4px;background:rgba(45,226,255,.08);color:var(--c);font-size:19px}
+form button{width:46px}
+.act{display:inline-block;margin:8px 6px 0 0;padding:9px 13px;border:1px solid #ffb347;border-radius:4px;color:#ffb347;background:rgba(255,157,46,.1);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em}
+#set{position:fixed;inset:0;background:rgba(2,7,13,.96);padding:calc(18px + env(safe-area-inset-top,0)) 18px 18px;overflow:auto;display:none;z-index:9}
+#set.on{display:block}
+#set label{display:block;margin:14px 0 5px;font-size:12px;color:var(--dim)}
+#set p{font-size:12px;color:var(--dim)}
+#sv{width:100%;margin-top:18px;font-size:15px}
+</style>
+</head>
+<body data-s="idle">
+<header>
+  <b class="o">J.A.R.V.I.S.</b>
+  <div class="rt">
+    <label class="tg o"><input type="checkbox" id="spk" checked> SES</label>
+    <label class="tg o"><input type="checkbox" id="wk"> JARVIS DE</label>
+    <button id="gear" aria-label="Ayarlar">⚙</button>
+  </div>
+</header>
+<button id="core" aria-label="Konuş">
+<svg viewBox="0 0 200 200" fill="none" stroke="currentColor">
+  <g class="r3" stroke-width="1" opacity=".55"><circle cx="100" cy="100" r="96" stroke-dasharray="2 6"/></g>
+  <g class="r1" stroke-width="3"><circle cx="100" cy="100" r="86" stroke-dasharray="52 14 8 14"/></g>
+  <g class="r2" stroke-width="2"><circle cx="100" cy="100" r="70" stroke-dasharray="30 10"/></g>
+  <g stroke-width="1.5" opacity=".8"><circle cx="100" cy="100" r="54"/><path d="M100 46v14M100 140v14M46 100h14M140 100h14M62 62l10 10M128 128l10 10M138 62l-10 10M72 128l-10 10"/></g>
+  <g class="cr"><circle cx="100" cy="100" r="30" stroke-width="2.5" fill="rgba(45,226,255,.12)"/><circle cx="100" cy="100" r="14" fill="currentColor" stroke="none" opacity=".9"/></g>
+</svg>
+</button>
+<div id="stat" class="o">DOKUN VE KONUŞ</div>
+<div id="log"><div class="hint" id="hint">Çembere dokunup konuş, yaz ya da JARVIS DE kutusunu işaretleyip “Jarvis” diye seslen.</div></div>
+<form id="f">
+  <input type="text" id="q" placeholder="Komut gir…" autocomplete="off">
+  <button type="submit" id="go" aria-label="Gönder">➤</button>
+</form>
+<div id="set">
+  <h2 class="o" style="font-size:15px">AYARLAR</h2>
+  <p>Anahtarlar yalnızca bu telefonda saklanır, sayfa koduna yazılmaz.</p>
+  <label>Anthropic API anahtarı (yapay zekâ için)</label>
+  <input type="password" id="ak" autocomplete="off">
+  <label>ElevenLabs API anahtarı (ses için, boş bırakılabilir)</label>
+  <input type="password" id="ek" autocomplete="off">
+  <label>ElevenLabs ses kimliği</label>
+  <input type="text" id="vid" autocomplete="off">
+  <button id="sv" class="o">KAYDET</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const log=$('log'),q=$('q'),stat=$('stat'),spk=$('spk'),go=$('go'),core=$('core'),wk=$('wk');
+const SYS='Sen J.A.R.V.I.S. adında, nazik, kısa ve net konuşan bir Türkçe sesli asistansın. Yanıtlarını en fazla 3 kısa cümle tut, biçimlendirme (madde, yıldız, başlık) kullanma.';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let hist=[],busy=false,rec=null,listening=false,wakeOn=false,wr=null,wrOn=false,speaking=false,aud=null;
+const cfg=()=>{try{return JSON.parse(localStorage.getItem('jv')||'{}')}catch(e){return{}}};
+try{spk.checked=localStorage.getItem('jv_spk')!=='0'}catch(e){}
+spk.onchange=()=>{try{localStorage.setItem('jv_spk',spk.checked?'1':'0')}catch(e){}if(!spk.checked)stopAudio()};
+function stopAudio(){try{speechSynthesis.cancel()}catch(e){}if(aud){try{aud.pause()}catch(e){}aud=null}speaking=false}
+function setS(s,t){document.body.dataset.s=s;stat.textContent=t||({idle:wakeOn?'“JARVIS” DİYE SESLEN…':'DOKUN VE KONUŞ',listening:'DİNLİYORUM…',thinking:'İŞLENİYOR…',speaking:'KONUŞUYORUM…'}[s])}
+function back(){speaking=false;setS('idle');if(wakeOn)setTimeout(wakeStart,500)}
+function add(t,u){$('hint')?.remove();const d=document.createElement('div');d.className='m'+(u?' u':'');const l=document.createElement('small');l.className='o';l.textContent=u?'SEN':'JARVIS';const b=document.createElement('div');b.textContent=t;d.append(l,b);log.appendChild(d);log.scrollTop=log.scrollHeight;return b}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.12)}catch(e){}}
+function openSet(){const c=cfg();$('ak').value=c.ak||'';$('ek').value=c.ek||'';$('vid').value=c.vid||'LCHGt3rsPMP50Vs28amI';$('set').classList.add('on')}
+$('gear').onclick=openSet;
+$('sv').onclick=()=>{try{localStorage.setItem('jv',JSON.stringify({ak:$('ak').value.trim(),ek:$('ek').value.trim(),vid:$('vid').value.trim()}))}catch(e){}$('set').classList.remove('on')};
+
+function deviceSay(t){
+  if(!('speechSynthesis' in window)){back();return}
+  try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';const v=speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang));if(v)u.voice=v;
+    u.onstart=()=>{speaking=true;setS('speaking')};u.onend=u.onerror=back;speechSynthesis.speak(u)}catch(e){back()}
+}
+async function speak(t){
+  if(!spk.checked){back();return}
+  stopWake();stopAudio();const c=cfg();
+  if(c.ek&&c.vid){
+    try{
+      const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(c.vid)+'?output_format=mp3_44100_128',{method:'POST',headers:{'xi-api-key':c.ek,'content-type':'application/json'},body:JSON.stringify({text:t,model_id:'eleven_multilingual_v2'})});
+      if(!r.ok)throw new Error('el');
+      const a=new Audio(URL.createObjectURL(await r.blob()));aud=a;
+      a.onplay=()=>{speaking=true;setS('speaking')};a.onended=a.onerror=back;await a.play();return;
+    }catch(e){}
+  }
+  deviceSay(t);
+}
+async function ask(text){
+  text=(text||'').trim();if(!text||busy)return;
+  const c=cfg();if(!c.ak){openSet();return}
+  busy=true;go.disabled=true;q.value='';add(text,true);hist.push({role:'user',content:text});
+  const out=add('…',false);setS('thinking');
+  try{
+    const h=hist.slice(-12);while(h.length&&h[0].role!=='user')h.shift();
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':c.ak,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:400,system:sys(),messages:h})});
+    const j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+    const raw=(j.content||[]).map(b=>b.text||'').join('').trim(),{text:t,acts}=parseActs(raw);
+    out.textContent=t;hist.push({role:'assistant',content:raw});showActs(out.parentNode,acts);busy=false;go.disabled=false;speak(t||'Tamam.');
+  }catch(e){hist.pop();out.textContent='Hata: '+e.message;busy=false;go.disabled=false;back()}
+}
+const APPS={whatsapp:['WhatsApp','com.whatsapp'],youtube:['YouTube','com.google.android.youtube'],instagram:['Instagram','com.instagram.android'],telegram:['Telegram','org.telegram.messenger'],spotify:['Spotify','com.spotify.music'],maps:['Haritalar','com.google.android.apps.maps'],gmail:['Gmail','com.google.android.gm'],chrome:['Chrome','com.android.chrome'],x:['X','com.twitter.android'],tiktok:['TikTok','com.zhiliaoapp.musically'],netflix:['Netflix','com.netflix.mediaclient']};
+function sys(){return SYS+' Şu an: '+new Date().toLocaleString('tr-TR')+'. Eylemler: kullanıcı bir uygulama açmak isterse yanıtının sonuna [[AC:ad]] ekle (ad şunlardan biri: '+Object.keys(APPS).join(', ')+', kamera, ayarlar). Belirli bir süre sonra hatırlatma isterse [[SAYAC:saniye|hatırlatma metni]], belirli bir saatte isterse [[ALARM:SS:DD|hatırlatma metni]] ekle. Etiketleri yalnızca bu istekler için kullan ve kısa bir onay cümlesi yaz. Başka uygulamalardaki mesajları okuyamadığını, gerekirse bunu söyle.'}
+function actHref(k,v){
+  if(k==='AC'){const n=v.trim().toLowerCase();
+    if(n==='kamera')return['Kamera','intent:#Intent;action=android.media.action.STILL_IMAGE_CAMERA;end'];
+    if(n==='ayarlar')return['Ayarlar','intent:#Intent;action=android.settings.SETTINGS;end'];
+    const a=APPS[n];if(!a)return null;
+    return[a[0],'intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+a[1]+';end']}
+  const [p,msg]=v.split('|'),m=encodeURIComponent((msg||'').trim()||'Hatırlatma');
+  if(k==='SAYAC'){const s=parseInt(p,10);if(!(s>0))return null;return['Sayaç kur: '+Math.round(s/6)/10+' dk','intent:#Intent;action=android.intent.action.SET_TIMER;i.android.intent.extra.alarm.LENGTH='+s+';S.android.intent.extra.alarm.MESSAGE='+m+';end']}
+  if(k==='ALARM'){const [h,mi]=p.split(':').map(x=>parseInt(x,10));if(!(h>=0&&h<24&&mi>=0&&mi<60))return null;return['Alarm kur: '+p.trim(),'intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR='+h+';i.android.intent.extra.alarm.MINUTES='+mi+';S.android.intent.extra.alarm.MESSAGE='+m+';end']}
+  return null}
+function parseActs(raw){const acts=[];const text=raw.replace(/\[\[(AC|SAYAC|ALARM):([^\]]*)\]\]/g,(_,k,v)=>{const a=actHref(k,v);if(a)acts.push(a);return''}).trim();return{text,acts}}
+function showActs(card,acts){for(const[l,h]of acts){const a=document.createElement('a');a.className='act o';a.href=h;a.textContent='▶ '+l.toUpperCase();card.appendChild(a)}log.scrollTop=log.scrollHeight;if(acts.length===1)setTimeout(()=>{try{location.href=acts[0][1]}catch(e){}},400)}
+$('f').onsubmit=e=>{e.preventDefault();ask(q.value)};
+
+function finishListen(){listening=false;if(document.body.dataset.s==='listening')setS('idle');const t=q.value.trim();if(t&&!busy)ask(t);else if(wakeOn)setTimeout(wakeStart,600)}
+function toggleMic(){
+  stopAudio();if(busy)return;stopWake();
+  if(listening){try{rec.stop()}catch(e){}return}
+  if(!SR){setS('idle','BU TARAYICI SES TANIMAYI DESTEKLEMİYOR — CHROME KULLAN');q.focus();return}
+  q.value='';
+  try{
+    rec=new SR();rec.lang='tr-TR';rec.interimResults=true;rec.continuous=false;
+    rec.onresult=ev=>{let t='';for(const r of ev.results)t+=r[0].transcript;q.value=t};
+    rec.onerror=ev=>{listening=false;setS('idle',ev.error==='not-allowed'?'MİKROFON İZNİ VERİLMEMİŞ — TARAYICI AYARLARINDAN AÇ':'MİKROFON ÇALIŞMADI — YAZARAK DEVAM ET')};
+    rec.onend=()=>{if(listening)finishListen()};
+    listening=true;setS('listening');rec.start();
+  }catch(e){listening=false;setS('idle','MİKROFON AÇILAMADI')}
+}
+core.onclick=toggleMic;
+
+function stopWake(){if(wr){const w=wr;wr=null;w.onend=null;try{w.abort()}catch(e){}}wrOn=false}
+function wakeStart(){
+  if(!wakeOn||wrOn||busy||listening||speaking)return;
+  if(!SR){wakeOn=wk.checked=false;setS('idle','BU TARAYICI UYANMA SÖZÜNÜ DESTEKLEMİYOR');return}
+  let woke=false,done='',tm=0;
+  try{
+    const w=new SR();wr=w;w.lang='tr-TR';w.continuous=true;w.interimResults=true;
+    w.onstart=()=>{wrOn=true;if(!woke)setS('idle')};
+    w.onresult=ev=>{
+      for(let i=ev.resultIndex;i<ev.results.length;i++){
+        const r=ev.results[i],t=r[0].transcript,m=t.toLocaleLowerCase('tr').match(/[cçj]arv[iı]s/);
+        if(!woke&&m){woke=true;beep();setS('listening');clearTimeout(tm);tm=setTimeout(()=>{woke=false;setS('idle');try{w.stop()}catch(e){}},9000)}
+        if(!woke)continue;
+        const c=(m?t.slice(m.index+m[0].length):t).replace(/^[\s,.!?]+/,'');
+        q.value=c;
+        if(r.isFinal&&c.trim().length>=2){clearTimeout(tm);done=c;try{w.stop()}catch(e){}return}
+      }
+    };
+    w.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed'){wakeOn=wk.checked=false;setS('idle','MİKROFON İZNİ VERİLMEMİŞ — TARAYICI AYARLARINDAN AÇ')}};
+    w.onend=()=>{clearTimeout(tm);wrOn=false;if(wr===w)wr=null;if(done){const c=done;done='';ask(c)}else if(wakeOn)setTimeout(wakeStart,400)};
+    w.start();
+  }catch(e){wrOn=false;wr=null}
+}
+wk.onchange=()=>{wakeOn=wk.checked;if(wakeOn)wakeStart();else stopWake();setS('idle')};
+if(!cfg().ak)setTimeout(openSet,400);
+</script>
+</body>
+</html>
